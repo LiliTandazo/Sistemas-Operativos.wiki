@@ -56,6 +56,98 @@ Welcome to the Grupo 6 wiki!
 
 `sudo nano /var/named/TechOrders.local.zone`
 
+$TTL 86400
+
+@   IN  SOA     ns1.TechOrders.local. admin.TechOrders.local. (
+              
+2025012501 ; Serial
+             
+ 3600       ; Refresh
+             
+ 1800       ; Retry
+              
+1209600    ; Expire
+             
+ 86400 )    ; Minimum TTL
+      
+IN  NS      ns1.TechOrders.local.
+
+ns1  IN  A       192.168.18.249
+
+odoo IN  A       192.168.18.249
+
+wordpress IN  A  192.168.18.249
+
+telefonia IN  A  192.168.18.249
+
+![image](https://github.com/user-attachments/assets/22c68df6-bde2-48be-ab8d-5c8876ebb92d)
+
+
 `sudo named-checkzone TechOrders.local /var/named/TechOrders.local.zone`
 ![image](https://github.com/user-attachments/assets/7686ef08-657f-4bfc-8bbb-57395a4a9583)
 
+`sudo nano /etc/named.conf`
+
+![image](https://github.com/user-attachments/assets/781b9a2d-70c2-486e-8354-23162507c385)
+
+listen-on port 53 { any; };
+
+allow-query { any; };
+
+![image](https://github.com/user-attachments/assets/84a5c5fe-109f-4659-8d07-5550580001ab)
+
+`sudo systemctl restart named`
+
+`sudo systemctl enable named`
+
+`sudo systemctl status named`
+
+![image](https://github.com/user-attachments/assets/009da506-3f0d-4c79-ac5b-512ee1adfeff)
+
+# **Instalación del Servidor SSH**
+
+* Instalar el paquete OpenSSH Server:
+
+`sudo dnf install openssh-server`
+
+![image](https://github.com/user-attachments/assets/84bad81d-c5ac-4d03-8141-3dc6807a6731)
+
+* Verifica que el servicio esté funcionando. Habilita el servicio que inicie automáticamente al arrancar el sistema. Inicia el Servicio SSH.
+
+`sudo systemctl enable sshd`
+
+`sudo systemctl status sshd`
+
+`sudo systemctl start sshd`
+
+![image](https://github.com/user-attachments/assets/8166b141-2b2a-472a-a3d0-e0a6a4d3fa3e)
+
+`sudo systemctl stop firewalld`
+
+`sudo systemctl disable firewalld`
+
+![image](https://github.com/user-attachments/assets/4a6a6814-dc18-4ce2-86a3-98cdb77dda35)
+
+`sudo firewall-cmd –state`
+
+`sudo systemctl status firewalld`
+
+![image](https://github.com/user-attachments/assets/8c01c476-ce3f-4a17-94cf-406328d1e5cd)
+
+`firewall-cmd –list-port`
+
+![image](https://github.com/user-attachments/assets/3b2eb5fb-2cde-45eb-b8c2-a48559bcda0a)
+
+`sudo nano /etc/ssh/sshd_config`
+
+![image](https://github.com/user-attachments/assets/d20885d6-1493-4e48-811c-64e77da0ac06)
+
+![image](https://github.com/user-attachments/assets/1e2e05cd-2b64-4bb4-80b8-e738531f25e7)
+
+`sudo semanage port -a -t ssh_port_t -p tcp 2362`
+
+`sudo systemctl restart sshd`
+
+`sudo systemctl status sshd`
+
+![image](https://github.com/user-attachments/assets/66b96c7f-976e-4e3d-b9e3-a7cd97dcd4bb)
