@@ -44,5 +44,18 @@ Welcome to the Grupo 6 wiki!
 # **Instalación del Servidor DNS**
 * Instalamos **BIND y Utilidades**
 
-sudo dnf install bind bind-utils -y
+`sudo dnf install bind bind-utils -y`
+
+![image](https://github.com/user-attachments/assets/f45d9523-36be-42e4-a20e-5428673bad7b)
+
+`sudo dnf install nginx -y`
+
+![image](https://github.com/user-attachments/assets/2d2f3e00-2c9c-4f53-bf3a-8e475c07d273)
+
+* Configuramos **BIND**
+
+`sudo nano /var/named/TechOrders.local.zone`
+
+`sudo named-checkzone TechOrders.local /var/named/TechOrders.local.zone`
+![image](https://github.com/user-attachments/assets/7686ef08-657f-4bfc-8bbb-57395a4a9583)
 
