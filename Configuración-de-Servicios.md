@@ -224,7 +224,7 @@ inet_interfaces = all
 
 #inet_interface = localhost
 
-# Enable IPv4, and IPv6 if supported
+#Enable IPv4, and IPv6 if supported
 
 inet_protocols = ipv4
 
@@ -288,13 +288,13 @@ disable_plaintext_auh = yes
 
 auth_mechanisms = plain login
 
-# <doc/wiki/MailLocation.txt>
+#<doc/wiki/MailLocation.txt>
 
 #
 
 mail_location = maildir:~/Maildir
 
-# Postfix smtp-auth
+#Postfix smtp-auth
 
 unix_listener /var/spool/postfix/private/auth {
 	
