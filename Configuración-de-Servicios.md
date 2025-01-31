@@ -17,21 +17,13 @@ Welcome to the Grupo 6 wiki!
 
 * Elegimos el idioma para la instalación.
 
-![image](https://github.com/user-attachments/assets/9cebc3d2-07c0-45fb-addc-80d12f4b45e3)
-
 * Luego en **Selección de Software** elegimos **Server with GUI**
-
-![image](https://github.com/user-attachments/assets/e44fb773-66b1-44af-8801-83f13c859a3e)
 
 * En la opción **Destino de la Instalación** seleccionamos el disco.
 
 ![image](https://github.com/user-attachments/assets/4f674f5b-8a39-4f55-b46f-abc575236ca1)
 
 * Luego creamos un **Usuario y Contraseña**.
-
-![image](https://github.com/user-attachments/assets/77ff00af-eb0a-4b21-bad6-327dcb1b9588)
-
-![image](https://github.com/user-attachments/assets/f2b3ec42-872c-4f0f-aff4-4c711dcc59b7)
 
 * Una vez configurado todo procedemos a la **instalación y reiniciar el sistema**.
 
@@ -49,8 +41,6 @@ Welcome to the Grupo 6 wiki!
 ![image](https://github.com/user-attachments/assets/f45d9523-36be-42e4-a20e-5428673bad7b)
 
 `sudo dnf install nginx -y`
-
-![image](https://github.com/user-attachments/assets/2d2f3e00-2c9c-4f53-bf3a-8e475c07d273)
 
 * Configuramos **BIND**
 
@@ -80,11 +70,7 @@ wordpress IN  A  192.168.18.249
 
 telefonia IN  A  192.168.18.249
 
-![image](https://github.com/user-attachments/assets/22c68df6-bde2-48be-ab8d-5c8876ebb92d)
-
-
 `sudo named-checkzone TechOrders.local /var/named/TechOrders.local.zone`
-![image](https://github.com/user-attachments/assets/7686ef08-657f-4bfc-8bbb-57395a4a9583)
 
 `sudo nano /etc/named.conf`
 
@@ -93,8 +79,6 @@ telefonia IN  A  192.168.18.249
 listen-on port 53 { any; };
 
 allow-query { any; };
-
-![image](https://github.com/user-attachments/assets/84a5c5fe-109f-4659-8d07-5550580001ab)
 
 `sudo systemctl restart named`
 
@@ -120,27 +104,17 @@ allow-query { any; };
 
 `sudo systemctl start sshd`
 
-![image](https://github.com/user-attachments/assets/8166b141-2b2a-472a-a3d0-e0a6a4d3fa3e)
-
 `sudo systemctl stop firewalld`
 
 `sudo systemctl disable firewalld`
-
-![image](https://github.com/user-attachments/assets/4a6a6814-dc18-4ce2-86a3-98cdb77dda35)
 
 `sudo firewall-cmd –state`
 
 `sudo systemctl status firewalld`
 
-![image](https://github.com/user-attachments/assets/8c01c476-ce3f-4a17-94cf-406328d1e5cd)
-
 `firewall-cmd –list-port`
 
-![image](https://github.com/user-attachments/assets/3b2eb5fb-2cde-45eb-b8c2-a48559bcda0a)
-
 `sudo nano /etc/ssh/sshd_config`
-
-![image](https://github.com/user-attachments/assets/d20885d6-1493-4e48-811c-64e77da0ac06)
 
 ![image](https://github.com/user-attachments/assets/1e2e05cd-2b64-4bb4-80b8-e738531f25e7)
 
@@ -151,3 +125,279 @@ allow-query { any; };
 `sudo systemctl status sshd`
 
 ![image](https://github.com/user-attachments/assets/66b96c7f-976e-4e3d-b9e3-a7cd97dcd4bb)
+
+# **Instalación del Servidor Apache**
+
+`sudo dnf install httpd`
+
+![image](https://github.com/user-attachments/assets/8e1d3601-cc80-4b66-98a7-bdd4a4fe201a)
+
+`sudo systemctl start httpd`
+
+`sudo systemctl enable httpd`
+
+`sudo systemctl status httpd`
+
+![image](https://github.com/user-attachments/assets/34204d57-068d-4e5b-8cd1-5e09d82f929e)
+
+# **Instalación del Servidor Multimedia Kodi usando Flatpak**
+
+* Actualizar paquetes del sistema.
+
+`sudo dnf clean all`
+
+`sudo dnf update -y`
+
+* Habilitar el repositorio EPEL.
+
+`sudo dnf install epel-release -y`
+
+* Instalar dependencias multimedia.
+
+`sudo dnf install ffmpeg sqlite taglib -y`
+
+* Cambiar a Usuario con Privilegios de Administrador.
+
+`sudo -`
+
+* Instalar Kodi con Flatpak.
+
+`sudo flatpak install flathub tv.kodi.Kodi`
+
+![image](https://github.com/user-attachments/assets/405544a3-bf34-44a5-a55d-95a6c08ba746)
+
+![image](https://github.com/user-attachments/assets/27799c4d-8c1d-4ad0-89b2-3d294e4c1e3b)
+
+* Configurar Permisos Adicionales.
+
+`sudo flatpak override tv.kodi.Kodi --share=network`
+
+* Dar acceso a una carpeta específica.
+
+`sudo flatpak override tv.kodi.Kodi --filesystem=/ruta/a/tu/carpeta`
+
+* Verificar Dependencias de Flatpak.
+
+`sudo dnf install flatpak`
+
+* Asegúrate también de que Flathub está configurado como un repositorio remoto válido.
+
+`sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`
+
+* Actualiza las aplicaciones y dependencias Flatpak.
+
+`sudo flatpak update`
+
+* Ejecutar Kodi.
+
+`flatpak run tv.kodi.Kodi`
+
+![image](https://github.com/user-attachments/assets/ed49c1a8-dc48-4f5e-a4b7-7e1b7560c19c)
+
+# **Instalación del Servidor de Correo Posfixt+Dovecot**
+
+`su -`
+
+`dnf -y install postfix`
+
+![image](https://github.com/user-attachments/assets/373f7665-007e-4772-983e-65c12526e61f)
+
+`dnf -y install dovecot`
+
+`nano /etc/postfix`
+
+#myhostname = host.domain.tld
+
+myhostname = localhost.localdomain
+
+mydomain = nicolasgrupo6.org
+
+myorigin = $myhostname
+
+#myorigin = $mydomain
+
+inet_interfaces = all
+
+#inet_interface = $myhostname
+
+#inet_interface = $myhostname, localhost
+
+#inet_interface = localhost
+
+# Enable IPv4, and IPv6 if supported
+
+inet_protocols = ipv4
+
+mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
+
+mynetworks = 192.168.18.249/24
+
+#home_mailbox = Mailbox
+
+home_mailbox = Maildir/
+
+smtpd_banner = $myhostname ESMTP
+
+`sudo vim main.cf`
+
+smtp_tls_CApath = /etc/pki/tls/certs
+
+smtp_tls_CAfile = /etc/pki/tls/certs/ca-bundle.crt
+
+meta_directory = /etc/postfix
+
+shlib_directory = /usr/lib64/postfix
+
+smtpd_sasl_type = devecot
+
+smtpd_sasl_path = private/auth
+
+![image](https://github.com/user-attachments/assets/4bd0060d-34c3-467e-aacb-fb3951afb9c6)
+
+`sudo systemctl restart dhcpd`
+
+`sudo systemctl restart named`
+
+`sudo systemctl restart vsftpd`
+
+`sudo systemctl restart httpd`
+
+`sudo systemctl enable –now postfix`
+
+`firewall-cmd –add-service=smtp`
+
+`firewall-cmd –runtime-to-permanent`
+
+`sudo systemctl restart firewalld`
+
+`firewall-cmd –list-all`
+
+`sudo systemctl restart postfix`
+
+`sudo systemctl status postfix`
+
+`cd /etc/devecot`
+
+`cp devecot.conf devecot.conf.orig`
+
+`sudo vim devecot.conf`
+
+listen = *
+
+disable_plaintext_auh = yes
+
+auth_mechanisms = plain login
+
+# <doc/wiki/MailLocation.txt>
+
+#
+
+mail_location = maildir:~/Maildir
+
+# Postfix smtp-auth
+
+unix_listener /var/spool/postfix/private/auth {
+	
+  mode = 0666
+	
+  user = postfix
+	
+  group = postfix
+}
+
+ssl = yes
+
+`sudo systemctl status firewalld`
+
+`sudo systemctl enable –-now dovecot`
+
+`firewall-cmd --add-service=pop3`
+
+`firewall-cmd –add-service=imap`
+
+`firewall-cmd –runtime-to-permanent`
+
+`sudo yum –y install s-nail`
+
+`sudo reboot`
+
+`su-`
+
+`cd /etc`
+
+![image](https://github.com/user-attachments/assets/06645491-3334-4598-aa6b-3df17fb1b517)
+
+`echo ‘export MAIL=$HOME/Maildir’ >> /etc/profile.d/mail.sh`
+
+`useradd DTenemaza`
+
+`useradd FGallegos`
+
+`useradd BCabrera`
+
+`passwd DTenemaza`
+
+`passwd FGallegos`
+
+`passwd BCabrera`
+
+`su DTenemaza`
+
+`su FGallegos`
+
+`su BCabrera`
+
+`mail [DTenemaza@nicolasgrupo6.org](mailto:DTenemaza@nicolasgrupo6.org)`
+
+`su DTenemaza`
+
+`mail [FGallegos@nicolasgrupo6.org](mailto:FGallegos@nicolasgrupo6.org)`
+
+`su FGallegos`
+
+`mail [BCabrera@nicolasgrupo6.org](mailto:BCabrera@nicolasgrupo6.org)`
+
+![image](https://github.com/user-attachments/assets/c6bc15d1-eaeb-40f6-b444-c55a98c14f80)
+
+# **Instalación de Issabel**
+
+![image](https://github.com/user-attachments/assets/ff17d9dd-41c3-4403-bbf9-1d43506c36b1)
+
+* Creacion de la contrasena de la base de datos MariaDB.
+
+* Creacion de la contrasena para Issabel.
+
+* Idioma, Puerto.
+
+* Instalacion completa.
+
+![image](https://github.com/user-attachments/assets/901efa04-6b4a-451d-9634-7227111f6905)
+
+![image](https://github.com/user-attachments/assets/f7cc7480-73c9-43f7-abd9-9fdf519a0748)
+
+# **Instalación del Servidor Issabel VoIP**
+
+`sudo dnf update`
+
+`sudo dnf install httpd mariadb-server php php-mysql php-gd php-pear php-mbstring php-xml`
+
+`sudo dnf install php-mysqlnd`
+
+`sudo dnf install httpd mariadb-server php php-mysql php-gd php-pear php-mbstring php-xml`
+
+![image](https://github.com/user-attachments/assets/3a95d66e-eac5-49e2-8e6c-80d769f992eb)
+
+`systemctl start httpd`
+
+`sudo systemctl status httpd`
+
+`sudo systemctl start mariadb`
+
+`sudo systemctl status mariadb`
+
+`sudo mysql_secure_installation`
+
+`wget http://repo.issabel.org/issabel4-netinstall.sh`
+
+![image](https://github.com/user-attachments/assets/0d5e95c6-7940-4f19-a04a-b389c7878b5e)
+
